@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add a new blog post to the Simple Blog Manager.">
+    <title>Add Blog - Simple Blog Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">BlogManager</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="add-blog.html" class="active">Add Blog</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="page-header">
+            <h1 class="page-title">Create New Post</h1>
+            <p class="page-subtitle">Share your ideas with the world.</p>
+        </div>
+
+        <div class="form-container">
+            <!-- A simple form with validation and a fake submit action -->
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Blog post submitted successfully!'); window.location.href='index.html';">
+                
+                <div class="form-group">
+                    <label for="title">Blog Title</label>
+                    <input type="text" id="title" class="form-control" placeholder="Enter an engaging title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" class="form-control" placeholder="e.g., Technology, Lifestyle" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Author Name</label>
+                    <input type="text" id="author" class="form-control" placeholder="Your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Blog Content</label>
+                    <textarea id="content" class="form-control" placeholder="Write your story here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Publish Post</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Simple Blog Manager. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
