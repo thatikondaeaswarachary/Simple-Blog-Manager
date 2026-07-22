@@ -1,0 +1,18 @@
+{
+  "name": "simple-blog-manager",
+  "version": "1.0.0",
+  "description": "Express backend server and blog manager application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test_routes.js"
+  },
+  "keywords": ["express", "blog", "api"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
