@@ -77,6 +77,37 @@ async function runTests() {
         const notFound = await makeRequest('/api/blogs/999');
         console.log('Test 7 - GET Non-existent Blog (404 check):', notFound.statusCode === 404 ? 'PASS' : 'FAIL', notFound.body.message);
 
+        // Test 8: PUT /api/blogs/1 (Valid Update)
+        const updatePayload = {
+            title: "The Future of AI & Machine Learning in Web Development",
+            category: "Technology",
+            author: "Jane Doe Updated",
+            content: "Updated content: Explore how artificial intelligence and machine learning models are revolutionizing modern web development."
+        };
+        const putRes = await makeRequest('/api/blogs/1', 'PUT', updatePayload);
+        console.log('Test 8 - PUT Update Blog:', putRes.statusCode === 200 && putRes.body.success && putRes.body.data.title === updatePayload.title ? 'PASS' : 'FAIL', putRes.body.data ? putRes.body.data.title : putRes.body);
+
+        // Test 9: PUT /api/blogs/1 (Invalid Update - title too short)
+        const invalidPut = { title: "AI", category: "Tech", author: "JD", content: "Short" };
+        const invalidPutRes = await makeRequest('/api/blogs/1', 'PUT', invalidPut);
+        console.log('Test 9 - PUT Invalid Blog (400 check):', invalidPutRes.statusCode === 400 && !invalidPutRes.body.success ? 'PASS' : 'FAIL', invalidPutRes.body.errors);
+
+        // Test 10: PUT /api/blogs/9999 (Non-existent ID - 404 check)
+        const putNotFound = await makeRequest('/api/blogs/9999', 'PUT', updatePayload);
+        console.log('Test 10 - PUT Non-existent Blog (404 check):', putNotFound.statusCode === 404 ? 'PASS' : 'FAIL', putNotFound.body.message);
+
+        // Test 11: DELETE /api/blogs/1 (Valid Delete)
+        const deleteRes = await makeRequest('/api/blogs/1', 'DELETE');
+        console.log('Test 11 - DELETE Blog by ID:', deleteRes.statusCode === 200 && deleteRes.body.success ? 'PASS' : 'FAIL', deleteRes.body.message);
+
+        // Test 12: GET /api/blogs (Count check after delete)
+        const countAfterDelete = await makeRequest('/api/blogs');
+        console.log('Test 12 - GET All Blogs (Count after DELETE check):', countAfterDelete.statusCode === 200 && countAfterDelete.body.count === 3 ? 'PASS' : 'FAIL', `Updated Count: ${countAfterDelete.body.count}`);
+
+        // Test 13: DELETE /api/blogs/9999 (Non-existent ID - 404 check)
+        const deleteNotFound = await makeRequest('/api/blogs/9999', 'DELETE');
+        console.log('Test 13 - DELETE Non-existent Blog (404 check):', deleteNotFound.statusCode === 404 ? 'PASS' : 'FAIL', deleteNotFound.body.message);
+
         console.log('--- ALL TESTS PASSED SUCCESSFULLY! ---');
         process.exit(0);
     } catch (err) {

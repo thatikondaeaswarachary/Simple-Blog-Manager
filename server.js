@@ -140,6 +140,85 @@ app.post('/api/blogs', (req, res) => {
     });
 });
 
+// PUT /api/blogs/:id - Update an existing blog post
+app.put('/api/blogs/:id', (req, res) => {
+    const blogId = req.params.id;
+    const blogIndex = blogs.findIndex(b => b.id === blogId);
+
+    if (blogIndex === -1) {
+        return res.status(404).json({
+            success: false,
+            message: `Blog post with ID '${blogId}' not found.`
+        });
+    }
+
+    const { title, category, author, content } = req.body;
+    const errors = [];
+
+    if (!title || typeof title !== 'string' || title.trim().length < 5) {
+        errors.push('Title is required and must be at least 5 characters long.');
+    }
+
+    if (!category || typeof category !== 'string' || category.trim().length < 3) {
+        errors.push('Category is required and must be at least 3 characters long.');
+    }
+
+    if (!author || typeof author !== 'string' || author.trim().length < 3) {
+        errors.push('Author name is required and must be at least 3 characters long.');
+    }
+
+    if (!content || typeof content !== 'string' || content.trim().length < 20) {
+        errors.push('Content is required and must be at least 20 characters long.');
+    }
+
+    if (errors.length > 0) {
+        return res.status(400).json({
+            success: false,
+            message: 'Validation failed',
+            errors: errors
+        });
+    }
+
+    // Update existing blog object
+    const updatedBlog = {
+        ...blogs[blogIndex],
+        title: title.trim(),
+        category: category.trim(),
+        author: author.trim(),
+        content: content.trim(),
+        excerpt: content.trim().length > 120 ? content.trim().substring(0, 117) + '...' : content.trim()
+    };
+
+    blogs[blogIndex] = updatedBlog;
+
+    res.status(200).json({
+        success: true,
+        message: 'Blog post updated successfully!',
+        data: updatedBlog
+    });
+});
+
+// DELETE /api/blogs/:id - Delete a blog post by ID
+app.delete('/api/blogs/:id', (req, res) => {
+    const blogId = req.params.id;
+    const blogIndex = blogs.findIndex(b => b.id === blogId);
+
+    if (blogIndex === -1) {
+        return res.status(404).json({
+            success: false,
+            message: `Blog post with ID '${blogId}' not found.`
+        });
+    }
+
+    const [deletedBlog] = blogs.splice(blogIndex, 1);
+
+    res.status(200).json({
+        success: true,
+        message: 'Blog post deleted successfully!',
+        data: deletedBlog
+    });
+});
+
 // 404 Handler for API endpoints
 app.use('/api/*', (req, res) => {
     res.status(404).json({
